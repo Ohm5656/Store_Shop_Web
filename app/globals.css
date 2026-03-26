@@ -1,0 +1,397 @@
+@import "tailwindcss";
+
+:root {
+  --color-background: #fdfaf6;
+  --color-paper: #fffefc;
+  --color-surface: #f6efe7;
+  --color-accent: #e1d3c4;
+  --color-accent-strong: #d1bdab;
+  --color-ink: #17120f;
+  --color-muted: #6f6358;
+  --color-line: rgba(23, 18, 15, 0.08);
+  --motion-fast: 180ms;
+  --motion-base: 280ms;
+  --motion-slow: 460ms;
+  --ease-premium: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@theme inline {
+  --font-display: var(--font-cormorant);
+  --font-body: var(--font-manrope);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top, rgba(255, 255, 255, 0.98), transparent 34%),
+    linear-gradient(180deg, #ffffff 0%, #fffdfa 18%, var(--color-background) 58%, #f7efe6 100%);
+  color: var(--color-ink);
+  font-family: var(--font-manrope), sans-serif;
+}
+
+* {
+  border-color: var(--color-line);
+}
+
+::selection {
+  background: rgba(205, 185, 161, 0.45);
+}
+
+a,
+button,
+input,
+select {
+  transition-property: color, background-color, border-color, opacity, box-shadow, transform;
+  transition-duration: var(--motion-fast);
+  transition-timing-function: var(--ease-premium);
+}
+
+.hide-scrollbar {
+  scrollbar-width: none;
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.route-stage-wrap {
+  position: relative;
+}
+
+.route-stage {
+  animation: routeStageIn 860ms var(--ease-premium) both;
+  will-change: opacity, transform, filter;
+}
+
+.route-veil {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  opacity: 0;
+  background:
+    linear-gradient(112deg, transparent 12%, rgba(23, 18, 15, 0.14) 20%, rgba(23, 18, 15, 0.5) 33%, rgba(23, 18, 15, 0.18) 46%, transparent 58%),
+    radial-gradient(circle at top, rgba(38, 30, 24, 0.16), transparent 42%);
+  backdrop-filter: blur(10px);
+  animation: routeVeil 860ms var(--ease-premium) both;
+}
+
+.search-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 13, 11, 0.44);
+  backdrop-filter: blur(8px);
+  animation: searchBackdropIn 280ms var(--ease-premium) both;
+}
+
+.search-panel {
+  animation: searchPanelIn 420ms var(--ease-premium) both;
+}
+
+.search-card {
+  opacity: 0;
+  animation: searchCardIn 540ms var(--ease-premium) forwards;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translate3d(0, 34px, 0);
+  transition:
+    opacity var(--motion-slow) var(--ease-premium),
+    transform var(--motion-slow) var(--ease-premium);
+  will-change: opacity, transform;
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.soft-enter {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+  filter: blur(6px);
+  animation: softEnter 720ms var(--ease-premium) forwards;
+  will-change: opacity, transform, filter;
+}
+
+.soft-enter-left {
+  opacity: 0;
+  transform: translate3d(-26px, 0, 0);
+  filter: blur(6px);
+  animation: softEnterSide 760ms var(--ease-premium) forwards;
+  will-change: opacity, transform, filter;
+}
+
+.soft-enter-right {
+  opacity: 0;
+  transform: translate3d(26px, 0, 0);
+  filter: blur(6px);
+  animation: softEnterSide 760ms var(--ease-premium) forwards;
+  will-change: opacity, transform, filter;
+}
+
+.soft-enter-card {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0) scale(0.985);
+  filter: blur(7px);
+  animation: softEnterCard 760ms var(--ease-premium) forwards;
+  will-change: opacity, transform, filter;
+}
+
+.soft-enter-delay-1 {
+  animation-delay: 110ms;
+}
+
+.soft-enter-delay-2 {
+  animation-delay: 220ms;
+}
+
+.soft-enter-delay-3 {
+  animation-delay: 330ms;
+}
+
+.soft-enter-delay-4 {
+  animation-delay: 440ms;
+}
+
+.hero-image-motion {
+  animation: heroImageIn 1.6s var(--ease-premium) both;
+}
+
+.hero-line {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  animation: heroLineIn 760ms var(--ease-premium) forwards;
+}
+
+.hero-line-delay-1 {
+  animation-delay: 120ms;
+}
+
+.hero-line-delay-2 {
+  animation-delay: 240ms;
+}
+
+.hero-line-delay-3 {
+  animation-delay: 360ms;
+}
+
+.hero-line-delay-4 {
+  animation-delay: 480ms;
+}
+
+.typewriter-root {
+  display: block;
+}
+
+.typewriter-word {
+  display: inline-block;
+}
+
+.typewriter-char {
+  display: inline-block;
+  opacity: 0;
+  filter: blur(4px);
+}
+
+.typewriter-ready .typewriter-char {
+  animation: typewriterReveal 520ms var(--ease-premium) forwards;
+}
+
+.gallery-image-in {
+  animation: galleryImageIn 460ms var(--ease-premium) both;
+}
+
+@keyframes softEnter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+    filter: blur(6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    filter: blur(0);
+  }
+}
+
+@keyframes routeStageIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0) scale(0.992);
+    filter: blur(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes routeVeil {
+  0% {
+    opacity: 0;
+    transform: translate3d(-10%, 0, 0);
+  }
+
+  20% {
+    opacity: 0.82;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate3d(10%, 0, 0);
+  }
+}
+
+@keyframes searchBackdropIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes searchPanelIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0) scale(0.98);
+    filter: blur(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes searchCardIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes softEnterSide {
+  from {
+    opacity: 0;
+    filter: blur(6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    filter: blur(0);
+  }
+}
+
+@keyframes softEnterCard {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0) scale(0.985);
+    filter: blur(7px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes heroImageIn {
+  from {
+    opacity: 0;
+    transform: scale(1.06);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes heroLineIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes typewriterReveal {
+  from {
+    opacity: 0;
+    filter: blur(4px);
+  }
+
+  to {
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+
+@keyframes galleryImageIn {
+  from {
+    opacity: 0;
+    transform: scale(1.03);
+    filter: blur(4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+    filter: blur(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .route-stage,
+  .route-veil,
+  .search-backdrop,
+  .search-panel,
+  .search-card,
+  .reveal,
+  .soft-enter,
+  .soft-enter-left,
+  .soft-enter-right,
+  .soft-enter-card,
+  .hero-image-motion,
+  .hero-line,
+  .typewriter-root,
+  .typewriter-word,
+  .typewriter-char,
+  a,
+  button,
+  input,
+  select {
+    animation: none !important;
+    transition-duration: 0ms !important;
+    transform: none !important;
+    opacity: 1 !important;
+    filter: none !important;
+  }
+}
